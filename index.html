@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>بوابة مستر Fares Mohamed - التعليم</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1e3f;
+      min-height: 100vh;
+      color: white;
+    }
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2563eb;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1e3f;
+    }
+    /* Sidebar active item */
+    .sidebar-item.active {
+      background-color: #2563eb;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    /* Hover effect on grade cards */
+    .grade-card {
+      transition: all 0.3s ease;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+    .grade-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body class="flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-[#15294b] min-h-screen p-6 flex flex-col justify-between">
+    <div>
+      <h2 class="text-3xl font-bold mb-8 text-white flex items-center gap-3">
+        <i class="fas fa-root-floating-point text-3xl"></i>
+        مستر Fares Mohamed
+      </h2>
+      <nav class="flex flex-col gap-3">
+        <button id="nav-dashboard" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الرئيسية</button>
+        <button id="nav-first" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الأول الإعدادي</button>
+        <button id="nav-second" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الثاني الإعدادي</button>
+        <button id="nav-third" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الثالث الإعدادي</button>
+      </nav>
+    </div>
+
+    <button id="admin-login" class="bg-white text-gray-900 font-bold rounded-full py-2 px-6 hover:bg-gray-200 transition w-full">
+      🔐 Admin
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8 overflow-auto">
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page active max-w-6xl mx-auto">
+      <header class="text-center mb-12">
+        <h1 class="text-5xl font-bold mb-3">بوابة تعليمية لمادة الرياضيات</h1>
+        <p class="text-xl text-white/90 max-w-3xl mx-auto">
+          لجميع الصفوف الإعدادية. اختر الصف للبدء!
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grade-card p-8 text-center" data-grade="first-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الأول الإعدادي</h3>
+        </div>
+        <div class="grade-card p-8 text-center" data-grade="second-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الثاني الإعدادي</h3>
+        </div>
+        <div class="grade-card p-8 text-center" data-grade="third-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الثالث الإعدادي</h3>
+        </div>
+      </div>
+
+<div class="mt-8 flex justify-center gap-6 text-white text-2xl">
+  <a href="https://www.tiktok.com/@fares.mohammed722" target="_blank" title="تيك توك">
+    <i class="fab fa-tiktok hover:text-[#69C9D0] transition-colors"></i>
+  </a>
+  <a href="https://www.facebook.com/share/1CaBHV5em5/" target="_blank" title="فيسبوك">
+    <i class="fab fa-facebook-f hover:text-[#1877F2] transition-colors"></i>
+  </a>
+  <a href="https://wa.me/201080925375?text=للحجز%20والتواصل%20مع%20مستر%20Fares%20Mohamed" target="_blank" title="واتساب" class="text-[#25D366] hover:text-[#20b954]">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+    <!-- Grade Details Page -->
+    <section id="grade-details-page" class="page max-w-4xl mx-auto hidden">
+      <button id="back-btn" class="mb-8 flex items-center gap-2 text-white/90 hover:text-white">
+        <i class="fas fa-arrow-right"></i> العودة إلى الرئيسية
+      </button>
+      <h2 id="grade-title" class="text-3xl font-bold mb-6"></h2>
+
+      <!-- Add Video Form -->
+      <div id="add-video-form" class="mb-8 hidden bg-white/10 p-6 rounded-xl">
+        <h3 class="text-xl mb-4 font-semibold">➕ إضافة فيديو جديد</h3>
+        <input id="video-title" type="text" placeholder="عنوان الفيديو" class="w-full mb-3 p-2 rounded text-black" />
+        <input id="video-url" type="text" placeholder="رابط الفيديو" class="w-full mb-3 p-2 rounded text-black" />
+        <button id="add-video-btn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">إضافة الفيديو</button>
+      </div>
+
+      <!-- Videos List -->
+      <div id="videos-container" class="grid grid-cols-1 gap-6"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="text-center py-12 text-white/70">لا توجد فيديوهات مضافة بعد</div>
+    </section>
+
+  </main>
+
+  <script>
+    const pages = {
+      dashboard: document.getElementById('dashboard-page'),
+      gradeDetails: document.getElementById('grade-details-page')
+    };
+
+    const sidebarButtons = {
+      dashboard: document.getElementById('nav-dashboard'),
+      first: document.getElementById('nav-first'),
+      second: document.getElementById('nav-second'),
+      third: document.getElementById('nav-third')
+    };
+
+    const gradeCards = document.querySelectorAll('.grade-card');
+    const backBtn = document.getElementById('back-btn');
+    const gradeTitle = document.getElementById('grade-title');
+    const addVideoForm = document.getElementById('add-video-form');
+    const videosContainer = document.getElementById('videos-container');
+    const emptyState = document.getElementById('empty-state');
+    const adminLoginBtn = document.getElementById('admin-login');
+    const addVideoBtn = document.getElementById('add-video-btn');
+
+    let currentGrade = '';
+    let isTeacher = false;
+
+    const videos = {
+      'first-prep': [],
+      'second-prep': [],
+      'third-prep': []
+    };
+
+    // Switch active sidebar button style
+    function setActiveSidebar(id) {
+      Object.values(sidebarButtons).forEach(btn => btn.classList.remove('active'));
+      if (sidebarButtons[id]) sidebarButtons[id].classList.add('active');
+    }
+
+    // Show/hide pages
+    function showPage(pageKey) {
+      Object.values(pages).forEach(p => p.classList.add('hidden'));
+      pages[pageKey].classList.remove('hidden');
+    }
+
+    // Render videos list for current grade
+    function renderVideos() {
+      const list = videos[currentGrade];
+      if (!list || list.length === 0) {
+        emptyState.style.display = 'block';
+        videosContainer.innerHTML = '';
+        return;
+      }
+      emptyState.style.display = 'none';
+      videosContainer.innerHTML = list.map(video => `
+        <div class="bg-white rounded-xl p-6 text-gray-800">
+          <h4 class="text-xl font-semibold mb-2">${video.title}</h4>
+          <a href="${video.url}" target="_blank" class="text-blue-600 hover:underline">مشاهدة الفيديو</a>
+        </div>
+      `).join('');
+    }
+
+    // Open grade details page
+    function openGrade(gradeId) {
+      currentGrade = gradeId;
+      let titleText = '';
+      if (gradeId === 'first-prep') titleText = 'الصف الأول الإعدادي';
+      else if (gradeId === 'second-prep') titleText = 'الصف الثاني الإعدادي';
+      else if (gradeId === 'third-prep') titleText = 'الصف الثالث الإعدادي';
+      gradeTitle.textContent = titleText;
+      renderVideos();
+      addVideoForm.style.display = isTeacher ? 'block' : 'none';
+      showPage('gradeDetails');
+      setActiveSidebar(gradeId.split('-')[0]);
+    }
+
+    // Go back to dashboard page
+    backBtn.addEventListener('click', () => {
+      showPage('dashboard');
+      setActiveSidebar('dashboard');
+    });
+
+    // Grade cards click events
+    gradeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const grade = card.getAttribute('data-grade');
+        openGrade(grade);
+      });
+    });
+
+    // Sidebar navigation buttons
+    sidebarButtons.dashboard.addEventListener('click', () => {
+      showPage('dashboard');
+      setActiveSidebar('dashboard');
+    });
+    sidebarButtons.first.addEventListener('click', () => openGrade('first-prep'));
+    sidebarButtons.second.addEventListener('click', () => openGrade('second-prep'));
+    sidebarButtons.third.addEventListener('click', () => openGrade('third-prep'));
+
+    // Admin login
+    adminLoginBtn.addEventListener('click', () => {
+      const password = prompt('من فضلك أدخل كلمة المرور:');
+      if (password === 'master of math') {
+        alert('تم تسجيل الدخول كمستر.');
+        isTeacher = true;
+        if (currentGrade) addVideoForm.style.display = 'block';
+      } else {
+        alert('كلمة المرور غير صحيحة!');
+      }
+    });
+
+    // Add video button
+    addVideoBtn.addEventListener('click', () => {
+      const titleInput = document.getElementById('video-title');
+      const urlInput = document.getElementById('video-url');
+      const title = titleInput.value.trim();
+      const url = urlInput.value.trim();
+
+      if (!title || !url) {
+        alert('يرجى إدخال عنوان ورابط الفيديو.');
+        return;
+      }
+
+      videos[currentGrade].push({ title, url });
+      titleInput.value = '';
+      urlInput.value = '';
+      renderVideos();
+    });
+
+    // Initial sidebar active state
+    setActiveSidebar('dashboard');
+  </script>
+</body>
+</html>
